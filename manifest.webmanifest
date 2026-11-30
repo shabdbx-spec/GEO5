@@ -1,1 +1,18 @@
-{"name":"GEO5 – Verstehe die Welt","short_name":"GEO5","start_url":"./","display":"standalone","background_color":"#f5f6f1","theme_color":"#102d2b","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "GEO5 – Geografie verstehen",
+  "short_name": "GEO5",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f8",
+  "theme_color": "#102a43",
+  "description": "Geografie verstehen, entdecken und trainieren.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

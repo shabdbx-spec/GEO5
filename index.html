@@ -1,107 +1,57 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#173d38">
-  <meta name="description" content="GEO5 – jeden Tag fünf Minuten Geographie verstehen.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <title>GEO5 – Verstehe die Welt</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d2b">
+<meta name="description" content="GEO5 – Geografie verstehen, jeden Tag ein Stück mehr.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>GEO5 – Verstehe die Welt</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="GEO5 Startseite"><span class="brand-icon">◎</span> GEO5</a>
-    <button id="installBtn" class="ghost small hidden">Installieren</button>
-  </header>
-  <main class="shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">DEIN GEOGRAPHIE-COACH</p>
-        <h1>Verstehe die Welt.<br><em>Jeden Tag.</em></h1>
-        <p class="sub">Fünf Minuten täglich. Schulwissen, Weltwissen und die großen Warum-Fragen – ohne Endpunkt.</p>
-        <div class="hero-stats">
-          <div><strong id="streak">1</strong><span>Tages-Serie*</span></div>
-          <div><strong id="completed">0</strong><span>Einheiten gelernt</span></div>
-          <div><strong>5 min</strong><span>Dein Tagesziel</span></div>
-        </div>
-        <p class="tiny">*Die Serie ist in dieser Starterversion beispielhaft und wird später mit echtem Kalendertracking erweitert.</p>
-      </div>
-      <div class="globe-art" aria-hidden="true"><div class="globe">🌍</div><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span></div>
-    </section>
-
-    <nav class="tabs" aria-label="Hauptnavigation">
-      <button class="tab active" data-tab="today">Heute</button>
-      <button class="tab" data-tab="explore">Entdecken</button>
-      <button class="tab" data-tab="progress">Mein Wissen</button>
-    </nav>
-
-    <section id="today" class="view active">
-      <div class="section-head"><div><p class="eyebrow">DEINE EINHEIT</p><h2>Die Frage des Tages</h2></div><span class="pill">5 Minuten</span></div>
-      <article class="lesson-card">
-        <div class="lesson-art" id="todayArt"><span>☀️</span><small>ASTRONOMIE · KLIMATOLOGIE</small></div>
-        <div class="lesson-body">
-          <p class="eyebrow" id="todayCategory">WARUM-FRAGE</p>
-          <h3 id="todayTitle">Warum gibt es Jahreszeiten?</h3>
-          <p id="todayIntro" class="lead">Die Erdachse ist geneigt – aber was bedeutet das für Sonnenstand und Tageslänge?</p>
-          <div id="todayContent" class="lesson-content">
-            <h4>1. Die einfache Erklärung</h4>
-            <p>Die Erdachse ist um rund 23,4° geneigt. Im Jahreslauf ist deshalb einmal die Nordhalbkugel, einmal die Südhalbkugel stärker der Sonne zugeneigt.</p>
-            <h4>2. Der geographische Zusammenhang</h4>
-            <p>Der Einfallswinkel der Sonnenstrahlen und die Länge des Tages verändern sich. Im Sommer steht die Sonne höher und scheint länger – die Erdoberfläche erhält mehr Energie.</p>
-            <h4>3. Expertenwissen</h4>
-            <p>Die Jahreszeiten entstehen nicht hauptsächlich durch den wechselnden Abstand der Erde zur Sonne. Die Erde ist sogar Anfang Januar der Sonne am nächsten.</p>
-          </div>
-          <div class="fact"><strong>Merke:</strong> Jahreszeiten entstehen durch die Neigung der Erdachse und den Umlauf der Erde um die Sonne.</div>
-          <div class="quiz">
-            <p class="eyebrow">WISSENSCHECK</p>
-            <h4>Was ist die wichtigste Ursache der Jahreszeiten?</h4>
-            <label class="option"><input type="radio" name="dailyQuiz" value="a"> Der wechselnde Abstand zur Sonne</label>
-            <label class="option"><input type="radio" name="dailyQuiz" value="b"> Die Neigung der Erdachse</label>
-            <label class="option"><input type="radio" name="dailyQuiz" value="c"> Die wechselnde Geschwindigkeit der Erdrotation</label>
-            <button id="checkAnswer" class="primary">Antwort prüfen</button>
-            <p id="quizFeedback" class="feedback" aria-live="polite"></p>
-          </div>
-          <button id="completeLesson" class="secondary full">Einheit als gelernt markieren ✓</button>
-        </div>
-      </article>
-      <div class="two-col">
-        <article class="mini-card"><span class="mini-icon">🧭</span><p class="eyebrow">FAKTENWISSEN</p><h3>Hauptstadt des Tages</h3><p>Was ist die Hauptstadt von Kasachstan?</p><button class="text-button" data-quick="facts">Kurzquiz starten →</button></article>
-        <article class="mini-card"><span class="mini-icon">🌦️</span><p class="eyebrow">WETTER VERSTEHEN</p><h3>Warum weht Wind?</h3><p>Entdecke Druckunterschiede und Luftbewegungen.</p><button class="text-button" data-quick="weather">Thema öffnen →</button></article>
-      </div>
-    </section>
-
-    <section id="explore" class="view">
-      <p class="eyebrow">DEIN WISSENS-UNIVERSUM</p><h2>Was möchtest du entdecken?</h2>
-      <p class="muted">Wähle einen Bereich und starte eine passende Lerneinheit. Die Themenliste ist als wachsender Ausgangspunkt gedacht.</p>
-      <div class="category-grid">
-        <button class="category-card selected" data-category="school"><span>🎓</span><strong>Schulgeographie & Abitur</strong><small>Modelle, Klimadiagramme, Stadt, Wirtschaft, Entwicklung</small></button>
-        <button class="category-card" data-category="facts"><span>🗺️</span><strong>Allgemeines Geographiewissen</strong><small>Hauptstädte, Flüsse, Seen, Gebirge, Länder und Rekorde</small></button>
-        <button class="category-card" data-category="why"><span>💡</span><strong>Warum-Fragen</strong><small>Wetter, Erde, Naturphänomene und Alltag</small></button>
-        <button class="category-card" data-category="world"><span>🌐</span><strong>Weltgeschehen & Regionen</strong><small>Aktuelle Entwicklungen, Länder und geopolitische Räume</small></button>
-      </div>
-      <div class="topic-panel">
-        <div class="section-head"><div><p class="eyebrow">THEMENPOOL</p><h3 id="topicHeading">Schulgeographie & Abitur</h3></div><span class="pill">Adaptiv</span></div>
-        <div id="topicList" class="topic-list"></div>
-      </div>
-      <div class="ask-box">
-        <div><p class="eyebrow">DEINE EIGENE FRAGE</p><h3>Was wolltest du schon immer wissen?</h3><p class="muted">GEO5 soll auch spontane Fragen beantworten – in dieser Starterversion wird deine Frage vorbereitet, aber noch nicht an eine KI gesendet.</p></div>
-        <textarea id="ownQuestion" rows="3" placeholder="Warum ist das Tote Meer so salzig?"></textarea>
-        <button id="askQuestion" class="primary">Frage für GEO5 übernehmen</button>
-        <p id="questionStatus" class="feedback"></p>
-      </div>
-    </section>
-
-    <section id="progress" class="view">
-      <p class="eyebrow">DEIN PERSÖNLICHER LERNSTAND</p><h2>Wissen wächst mit jeder Einheit.</h2>
-      <div class="progress-summary"><div><strong id="progressCount">0</strong><span>abgeschlossene Einheiten</span></div><div><strong id="quizCount">0</strong><span>richtig beantwortete Fragen</span></div></div>
-      <div class="progress-list" id="progressList"></div>
-      <div class="fact"><strong>Hinweis:</strong> Der aktuelle Prototyp speichert deinen Lernstand lokal in diesem Browser. Für Synchronisierung zwischen Geräten, Konten und echte adaptive Wiederholungen wird später eine Datenbank ergänzt.</div>
-      <button id="resetProgress" class="text-button danger">Lokalen Lernstand zurücksetzen</button>
-    </section>
-    <footer><span>GEO5 · Die Welt verstehen</span><span>Starterversion · Inhalte werden laufend erweitert</span></footer>
-  </main>
-  <script src="app.js"></script>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="GEO5 Startseite"><span class="brand-mark">G</span><span>GEO<span class="brand-five">5</span></span></a>
+  <div class="top-actions"><span class="streak" id="streak">✦ 0 Tage</span><button class="icon-btn" id="profileBtn" aria-label="Lernstand">◉</button></div>
+</header>
+<main id="app" class="main-content">
+  <section class="welcome">
+    <p class="eyebrow" id="todayLabel">DEIN GEOGRAFIE-MOMENT</p>
+    <h1>Verstehe die<br><em>Welt.</em></h1>
+    <p class="intro">Fünf Minuten, die deinen Blick auf die Welt verändern.</p>
+  </section>
+  <section class="daily-card" id="dailyCard">
+    <div class="daily-meta"><span class="pill">HEUTE · 5 MIN</span><span class="daily-date" id="dailyDate"></span></div>
+    <h2 id="dailyTitle">Die Welt in Bewegung</h2>
+    <p id="dailyDescription">Eine kurze Lerneinheit wartet auf dich.</p>
+    <button class="primary-btn" id="startDaily">Lerneinheit starten <span>→</span></button>
+  </section>
+  <section class="section-heading"><div><p class="eyebrow">DEINE LERNWELT</p><h2>Drei Perspektiven</h2></div><span class="muted small">100 % Geografie</span></section>
+  <section class="domain-list" id="domainList"></section>
+  <section class="section-heading lower"><div><p class="eyebrow">DEIN FORTSCHRITT</p><h2>Dranbleiben lohnt sich</h2></div></section>
+  <section class="progress-card">
+    <div class="progress-top"><div><strong id="learnedCount">0</strong><span> Themen gelernt</span></div><div class="progress-ring" id="progressRing"><span id="progressPct">0%</span></div></div>
+    <div class="progress-track"><span id="progressBar"></span></div>
+    <p class="muted small" id="progressHint">Starte deine erste Lerneinheit.</p>
+  </section>
+</main>
+<nav class="tabbar" aria-label="Hauptnavigation">
+<button class="tab active" data-tab="home"><span>⌂</span>Heute</button>
+<button class="tab" data-tab="explore"><span>◎</span>Entdecken</button>
+<button class="tab" data-tab="knowledge"><span>▤</span>Mein Wissen</button>
+</nav>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <section class="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+    <button class="close-btn" id="closeModal" aria-label="Schließen">×</button>
+    <div id="lessonContent"></div>
+  </section>
+</div>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
 </body>
 </html>

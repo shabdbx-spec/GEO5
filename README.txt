@@ -51,3 +51,36 @@ NEU IN VERSION 3.4
 - Automatische Querverweise auf passende Glossarbegriffe.
 - Suchtreffer und Glossarvorschauen verlinken ebenfalls auf Einträge.
 - Die Verknüpfungen funktionieren innerhalb der App und benötigen keine externe Verbindung.
+
+
+NEU IN VERSION 3.5
+- 12 neue Lernmodule zu Monsun, ENSO, Wüstenbildung, Stadtklima, Gentrifizierung, Global Cities, Demografie, Migration, Wasserkreislauf, Küstenformen, Subduktion und Bodenversiegelung.
+- 15 Länderprofile mit eingebetteter OpenStreetMap-Karte.
+- Allgemeines Geografie-Quiz mit 10 zufälligen Fragen und vier Antwortmöglichkeiten.
+- Prozessketten werden als visuelle Schaubilder dargestellt.
+
+
+NEU IN VERSION 3.6
+- Tagestraining ist jetzt eine 5-Aufgaben-Challenge statt einer einzelnen sehr einfachen Lernmodulfrage.
+- Aufgabentypen: anspruchsvolle Transfer-/Fallanalyse, Mehrfachauswahl, Prozessketten und Richtig/Falsch.
+- Aufgabenpool mit plausiblen fachlichen Distraktoren aus Klima, Stadt, Hydrologie, Geologie, Migration und weiteren Themen.
+- Antwortpositionen werden gemischt; richtige Antworten stehen nicht systematisch an Position A.
+- Auch die kurzen Quizfragen in den Lernmodulen mischen die Antwortpositionen.
+
+
+GEO5 VERSION 3.7 – ERWEITERUNGEN
+- Tageschallenge mit 100 Aufgabenvarianten aus mehreren geografischen Teilgebieten und Transferfragen. Die Fragen werden zufällig gemischt; Antwortpositionen wechseln.
+- Adaptive Wiederholung: falsche Antworten werden nach einem Tag erneut fällig; bei wiederholt richtigen Antworten verlängern sich die Intervalle schrittweise (1, 3, 7, 14, 30 Tage).
+- Neue Atlas-Ansicht mit interaktiver OpenStreetMap-Karte und thematischen Raumzugängen (Welt, Klima, Bevölkerung, Tektonik, Regenwald, Trockengebiete).
+- Fortschritt und Wiederholungsdaten werden lokal im Browser gespeichert. Es gibt weiterhin keine geräteübergreifende Synchronisierung.
+- Thematische Kartenansichten sind Orientierungseinstiege; OpenStreetMap liefert keine eigenen GEO5-Klimazonen- oder Bevölkerungsdaten.
+
+DEPLOYMENT
+Alle Dateien aus dem ZIP in das GitHub-Repository GEO5 hochladen und bestehende Dateien ersetzen. Cloudflare Pages veröffentlicht anschließend automatisch. Bei alter Anzeige ggf. Website-Daten für geo5-bwg.pages.dev löschen bzw. die PWA neu laden.
+
+
+VERSION 3.8 – THEMATIC ATLAS
+- Die Atlasansicht nutzt eine interaktive Leaflet-Karte mit OpenStreetMap-Grundkarte.
+- Thematische Overlays: vereinfachte Klimagürtel, ausgewählte Bevölkerungsverdichtungsräume, schematische tektonische Zonen, tropische Regenwaldgebiete und große Trockengebiete.
+- Objekte lassen sich anklicken; Pop-ups erklären die dargestellten Räume bzw. Linien.
+- WICHTIG: Alle thematischen Flächen und Linien sind didaktische Orientierungsskizzen, keine amtlichen oder maßstabsgetreuen GIS-Datensätze. Bevölkerungspunkte zeigen keine aktuellen Einwohnerzahlen. Die Kartenkacheln und Leaflet werden über das Internet geladen.

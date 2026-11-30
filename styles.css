@@ -13,3 +13,36 @@ body.dark{--paper:#0e1e2b;--card:#162b3b;--ink:#e3edf0;--muted:#a0b3bd;--line:#2
 .related-links>strong{display:block;font-size:.88rem;margin-bottom:9px}
 .related-links>div{display:flex;flex-wrap:wrap;gap:7px}
 .text-link{border:0;background:transparent;padding:3px 0;font:inherit;font-size:.9rem}
+
+.diagram-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0;padding:18px;background:linear-gradient(135deg,#eef7f5,#f7fafb);border:1px solid var(--line);border-radius:16px}
+.diagram-node{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 13px;border-radius:11px;background:#fff;border:1px solid #cfe3df;color:var(--navy);font-size:13px;font-weight:700;text-align:center;box-shadow:0 4px 12px rgba(16,42,67,.05)}
+.diagram-arrow{font-size:20px;color:var(--teal);font-weight:800}
+.country-map{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.country-map h3{margin:0 0 12px}.country-map iframe{width:100%;height:280px;border:0;border-radius:12px;background:#eaf0f0}.country-map a{display:inline-block;margin-top:10px;color:var(--blue);font-weight:700;font-size:13px}
+.quiz-start-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border-radius:20px;background:linear-gradient(115deg,#102a43,#1b6878);color:white;margin:20px 0 24px}
+.quiz-start-card h2{font:800 24px Manrope;margin:4px 0 8px}.quiz-start-card p{color:#d0e0e7;margin:0;max-width:480px;line-height:1.5}
+#generalQuizArea{max-width:760px;margin:0 auto}.quiz-progress{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin:20px 0 8px}.quiz-progress-track{height:7px;background:var(--line);border-radius:20px;overflow:hidden;margin-bottom:24px}.quiz-progress-track i{display:block;height:100%;background:var(--teal)}
+.quiz-instruction{color:var(--muted)}#generalOptions{display:grid;gap:10px;margin:18px 0}.quiz-result{padding:28px;border:1px solid var(--line);background:var(--card);border-radius:20px;text-align:center}.quiz-result h2{font:800 32px Manrope;margin:10px}.quiz-result p{color:var(--muted);line-height:1.5}
+#nextGeneral:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:650px){.quiz-start-card{align-items:flex-start;flex-direction:column}.country-map iframe{height:230px}.diagram-flow{justify-content:flex-start}}
+
+.daily-head{padding:4px 0 12px}.daily-progress-label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0}
+.daily-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.multi-options .answer-option.selected{border-color:var(--teal);background:#e3f4ef;box-shadow:0 0 0 2px #38a3a533}
+.daily-finish{text-align:center;padding:22px 8px}.daily-finish h2{font:800 30px Manrope;margin:10px 0}.daily-finish p{color:var(--muted);line-height:1.6;max-width:440px;margin:14px auto 24px}
+.daily-score-ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;margin:18px auto;background:var(--mint);color:var(--navy);font:800 28px Manrope;border:7px solid #a8e5d7}
+
+/* GEO5 3.7: Atlas und adaptive Wiederholung */
+.atlas-map-wrap{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#eaf0f0;box-shadow:var(--shadow)}
+.atlas-map-wrap #atlasMap{width:100%;height:430px;display:block;z-index:1}.atlas-map-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 2px 0}.atlas-legend{font-size:11px;line-height:1.45;color:var(--muted);max-width:75%}.leaflet-popup-content{font:12px/1.5 Inter,system-ui,sans-serif}.leaflet-container{font-family:inherit}
+.atlas-info{margin-top:16px;padding:20px;border:1px solid var(--line);border-radius:17px;background:var(--card)}
+.atlas-info h2{font:800 21px Manrope;margin:4px 0 8px;color:var(--navy)}
+.atlas-info p{font-size:13px;line-height:1.65;color:var(--muted)}
+.atlas-note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:10px}
+.review-queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.review-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--card);text-align:left;cursor:pointer;color:var(--ink)}
+.review-card strong,.review-card small{display:block}.review-card strong{font-size:12px;margin-bottom:5px}.review-card small{font-size:10px;color:var(--muted)}
+body.dark .atlas-info,body.dark .review-card{background:var(--card);color:var(--ink)}
+@media(max-width:700px){.atlas-map-wrap iframe{height:330px}.review-queue{grid-template-columns:1fr}.bottom-nav{overflow-x:auto;justify-content:flex-start}.nav-item{flex:0 0 16.66%;width:16.66%;min-width:52px}}
+
+@media(max-width:600px){.atlas-map-wrap #atlasMap{height:360px}.atlas-map-tools{align-items:flex-start;flex-direction:column}.atlas-legend{max-width:100%}}

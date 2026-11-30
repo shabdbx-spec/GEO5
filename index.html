@@ -8,6 +8,7 @@
   <title>GEO5 – Geografie verstehen</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -75,11 +76,24 @@
         <div id="glossaryList" class="glossary-list"></div>
       </section>
 
+      <section class="view" id="view-quiz">
+        <div class="page-intro"><span class="eyebrow">WISSEN TESTEN</span><h1>Geografie-Quiz</h1><p>Zehn zufällig zusammengestellte Fragen aus Lernmodulen und Glossar – mit vier Antwortmöglichkeiten pro Frage.</p></div>
+        <div class="quiz-start-card"><div><span class="eyebrow">GEMISCHTE THEMEN</span><h2>Wie gut kennst du unsere Welt?</h2><p>Länderkunde, Klima, Stadtgeografie, Naturprozesse, Wirtschaft und vieles mehr.</p></div><button class="primary-btn" id="startGeneral">Quiz starten · 10 Fragen →</button></div>
+        <div id="generalQuizArea"></div>
+      </section>
+      <section class="view" id="view-atlas">
+        <div class="page-intro"><span class="eyebrow">RÄUME ERKUNDEN</span><h1>Geografie-Atlas</h1><p>Entdecke Landschaften, Klimaräume und globale Zusammenhänge auf der Karte.</p></div>
+        <div class="filter-row compact" id="atlasFilters"><button class="chip active" data-atlas="world">Welt</button><button class="chip" data-atlas="climate">Klimaräume</button><button class="chip" data-atlas="population">Bevölkerung</button><button class="chip" data-atlas="tectonics">Plattentektonik</button><button class="chip" data-atlas="rainforest">Tropischer Regenwald</button><button class="chip" data-atlas="desert">Trockengebiete</button></div>
+        <div class="atlas-map-wrap"><div id="atlasMap" role="application" aria-label="Interaktive thematische Weltkarte"></div></div><div class="atlas-map-tools"><span id="atlasLegend" class="atlas-legend">Karte wird geladen …</span><button class="chip" id="atlasReset" type="button">Ansicht zurücksetzen</button></div>
+        <div class="atlas-info" id="atlasInfo"><span class="eyebrow">WELTWEITER ÜBERBLICK</span><h2>Die Erde als System</h2><p>Nutze die Karte zum räumlichen Orientieren. Wähle oben ein Thema, um einen geografischen Schwerpunkt aufzurufen.</p><p><strong>Arbeitsauftrag:</strong> Beschreibe die Lage eines Raumes und erkläre, welche natürlichen oder gesellschaftlichen Faktoren ihn prägen.</p></div>
+        <p class="atlas-note">Die Karten werden von OpenStreetMap eingebunden. Thematische Inhalte und Aufgaben stammen aus GEO5; die Kartenebene ist eine Orientierungskarte und keine thematische Fachkarte.</p>
+      </section>
       <section class="view" id="view-knowledge">
         <div class="page-intro"><span class="eyebrow">DEIN LERNWEG</span><h1>Mein Wissen</h1><p>Sieh, was du schon kannst und wo sich Wiederholen lohnt.</p></div>
         <div class="knowledge-hero"><div><span class="eyebrow">DEIN FORTSCHRITT</span><h2 id="knowledgePercent">0%</h2><p>Deine GEO5-Lernaktivität</p></div><div class="progress-ring" id="progressRing"><span id="ringValue">0%</span></div></div>
         <div class="stats-grid knowledge-stats"><article class="stat-card"><strong id="kAnswered">0</strong><small>Fragen beantwortet</small></article><article class="stat-card"><strong id="kCorrect">0</strong><small>Richtig beantwortet</small></article><article class="stat-card"><strong id="kTopics">0</strong><small>Themen bearbeitet</small></article></div>
         <div class="section-heading"><div><span class="eyebrow">DEINE THEMEN</span><h2>Lernstand</h2></div></div><div id="topicProgress" class="progress-list"></div>
+        <div class="section-heading"><div><span class="eyebrow">WIEDERHOLEN</span><h2>Heute fällig</h2></div></div><div id="reviewQueue" class="review-queue"></div>
         <div class="section-heading"><div><span class="eyebrow">GEMERKT</span><h2>Favoriten</h2></div></div><div id="favoriteList" class="topic-grid"></div>
         <button class="secondary-btn danger-btn" id="resetProgress">Lernfortschritt zurücksetzen</button>
       </section>
@@ -89,7 +103,8 @@
       <button class="nav-item active" data-view="today"><span>⌂</span><small>Heute</small></button>
       <button class="nav-item" data-view="explore"><span>◈</span><small>Entdecken</small></button>
       <button class="nav-item" data-view="search"><span>⌕</span><small>Suche</small></button>
-      <button class="nav-item" data-view="glossary"><span>Ａ</span><small>Glossar</small></button>
+      <button class="nav-item" data-view="glossary"><span>Ａ</span><small>Glossar</small></button>\n      <button class="nav-item" data-view="atlas"><span>◎</span><small>Atlas</small></button>
+      <button class="nav-item" data-view="quiz"><span>✓</span><small>Quiz</small></button>
       <button class="nav-item" data-view="knowledge"><span>▤</span><small>Wissen</small></button>
     </nav>
   </div>
@@ -100,6 +115,7 @@
       <div id="modalContent"></div>
     </section>
   </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="content.js"></script>
   <script src="app.js"></script>
 </body>
